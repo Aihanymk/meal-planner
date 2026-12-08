@@ -1,0 +1,5 @@
+{
+  "ENV": "prod",
+  "PLANS_HOST": "YOUR_PROJECT_ID.mockapi.io",
+  "PLANS_PATH": "/api/v1"
+}
