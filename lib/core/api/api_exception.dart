@@ -18,14 +18,16 @@ final class UnauthorizedException extends ApiException {
   const UnauthorizedException();
 
   @override
-  String get message => 'Wrong username or password, or the session has expired.';
+  String get message =>
+      'Wrong username or password, or the session has expired.';
 }
 
 final class NotFoundException extends ApiException {
   const NotFoundException();
 
   @override
-  String get message => 'It was deleted or never existed. Go back and try again.';
+  String get message =>
+      'It was deleted or never existed. Go back and try again.';
 }
 
 final class ClientErrorException extends ApiException {

@@ -7,18 +7,29 @@ import '../../fixtures/meal_json.dart';
 
 void main() {
   group('Meal.fromJson', () {
-    test('flat strIngredientN/strMeasureN become a list; empty slots are skipped', () {
-      final meal = Meal.fromJson(plovJson());
+    test(
+      'flat strIngredientN/strMeasureN become a list; empty slots are skipped',
+      () {
+        final meal = Meal.fromJson(plovJson());
 
-      expect(meal.ingredients.map((i) => i.name), ['Chicken', 'Rice', 'Onion']);
-      expect(meal.ingredients[1].measure, '2 cups (≈ 600 ₸)');
-      expect(meal.ingredients[2].measure, '');
-    });
+        expect(meal.ingredients.map((i) => i.name), [
+          'Chicken',
+          'Rice',
+          'Onion',
+        ]);
+        expect(meal.ingredients[1].measure, '2 cups (≈ 600 ₸)');
+        expect(meal.ingredients[2].measure, '');
+      },
+    );
 
     test('steps: one per non-empty line', () {
       final meal = Meal.fromJson(plovJson());
 
-      expect(meal.steps, ['Fry the onion.', 'Add the rice.', 'Cook 25 minutes.']);
+      expect(meal.steps, [
+        'Fry the onion.',
+        'Add the rice.',
+        'Cook 25 minutes.',
+      ]);
     });
 
     test('a number where the id should be names the field', () {
@@ -33,13 +44,16 @@ void main() {
     });
   });
 
-  test('mealAsText: title, ingredients with measures, numbered steps, video', () {
-    final text = mealAsText(Meal.fromJson(plovJson()));
+  test(
+    'mealAsText: title, ingredients with measures, numbered steps, video',
+    () {
+      final text = mealAsText(Meal.fromJson(plovJson()));
 
-    expect(text, startsWith('Chicken plov\nChicken · Uzbek'));
-    expect(text, contains('- 500 g Chicken'));
-    expect(text, contains('- Onion'));
-    expect(text, contains('3. Cook 25 minutes.'));
-    expect(text, endsWith('Video: https://www.youtube.com/watch?v=abc'));
-  });
+      expect(text, startsWith('Chicken plov\nChicken · Uzbek'));
+      expect(text, contains('- 500 g Chicken'));
+      expect(text, contains('- Onion'));
+      expect(text, contains('3. Cook 25 minutes.'));
+      expect(text, endsWith('Video: https://www.youtube.com/watch?v=abc'));
+    },
+  );
 }

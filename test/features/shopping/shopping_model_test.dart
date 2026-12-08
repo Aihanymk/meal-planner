@@ -10,7 +10,11 @@ void main() {
   group('ShoppingModel', () {
     test('follows the plan: loading the week builds the list', () async {
       final plan = PlanModel(FakePlanRepository());
-      final shopping = ShoppingModel(plan, FakeMealsRepository(), MemoryKeyValueStore());
+      final shopping = ShoppingModel(
+        plan,
+        FakeMealsRepository(),
+        MemoryKeyValueStore(),
+      );
 
       await plan.load();
       await shopping.load();

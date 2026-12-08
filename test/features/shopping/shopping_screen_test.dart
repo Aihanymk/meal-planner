@@ -12,7 +12,11 @@ import '../../fakes/memory_key_value_store.dart';
 void main() {
   testWidgets('shopping: items from the plan, a tap ticks one', (tester) async {
     final plan = PlanModel(FakePlanRepository());
-    final shopping = ShoppingModel(plan, FakeMealsRepository(), MemoryKeyValueStore());
+    final shopping = ShoppingModel(
+      plan,
+      FakeMealsRepository(),
+      MemoryKeyValueStore(),
+    );
     await plan.load();
     await shopping.load();
 
@@ -28,7 +32,7 @@ void main() {
     final left = shopping.left;
     expect(find.text('Shopping list · $left left'), findsOneWidget);
 
-    await tester.tap(find.text('Rice'));
+    await tester.tap(find.text(shopping.items.first.name));
     await tester.pump();
 
     expect(find.text('Shopping list · ${left - 1} left'), findsOneWidget);
@@ -37,7 +41,11 @@ void main() {
   testWidgets('shopping: an empty week offers to plan a meal', (tester) async {
     var asked = 0;
     final plan = PlanModel(FakePlanRepository(empty: true));
-    final shopping = ShoppingModel(plan, FakeMealsRepository(), MemoryKeyValueStore());
+    final shopping = ShoppingModel(
+      plan,
+      FakeMealsRepository(),
+      MemoryKeyValueStore(),
+    );
     await plan.load();
     await shopping.load();
 

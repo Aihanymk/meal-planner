@@ -23,4 +23,5 @@ Map<String, dynamic> plovJson() => {
   'strSource': null,
 };
 
-String mealsBody(List<Map<String, dynamic>>? meals) => jsonEncode({'meals': meals});
+String mealsBody(List<Map<String, dynamic>>? meals) =>
+    jsonEncode({'meals': meals});

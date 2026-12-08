@@ -77,10 +77,14 @@ void main() {
 
     test('sends no token when sendToken is false', () async {
       http.Request? seen;
-      final api = clientWith((request) async {
-        seen = request;
-        return http.Response('{}', 200);
-      }, token: 'abc', sendToken: false);
+      final api = clientWith(
+        (request) async {
+          seen = request;
+          return http.Response('{}', 200);
+        },
+        token: 'abc',
+        sendToken: false,
+      );
 
       await api.get('/x');
 

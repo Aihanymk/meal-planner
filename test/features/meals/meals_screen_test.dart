@@ -12,7 +12,9 @@ Widget screenWith(MealsModel model) => MaterialApp(
 );
 
 void main() {
-  testWidgets('recipes: offline error, then Retry shows loading', (tester) async {
+  testWidgets('recipes: offline error, then Retry shows loading', (
+    tester,
+  ) async {
     const delay = Duration(milliseconds: 100);
     final model = MealsModel(FakeMealsRepository(fail: true, delay: delay));
 

@@ -3,7 +3,10 @@ import 'package:meal_planner/features/plan/plan_validators.dart';
 
 void main() {
   group('validateServings', () {
-    test('empty asks', () => expect(validateServings(' '), 'How many servings?'));
+    test(
+      'empty asks',
+      () => expect(validateServings(' '), 'How many servings?'),
+    );
 
     test('not a whole number', () {
       expect(validateServings('1.5'), 'A whole number');

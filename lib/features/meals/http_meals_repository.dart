@@ -9,7 +9,11 @@ import 'meals_cache.dart';
 import 'meals_repository.dart';
 
 class HttpMealsRepository implements MealsRepository {
-  HttpMealsRepository(this._api, this._cache, {this.basePath = '/api/json/v1/1'});
+  HttpMealsRepository(
+    this._api,
+    this._cache, {
+    this.basePath = '/api/json/v1/1',
+  });
 
   final ApiClient _api;
   final MealsCache _cache;
@@ -46,7 +50,10 @@ class HttpMealsRepository implements MealsRepository {
           ? await _api.get('$basePath/filter.php', query: {'c': category})
           : await _api.get('$basePath/search.php', query: {'s': q});
       final items = _parse(
-        () => [for (final row in _rows(_api.decode(response))) MealSummary.fromJson(row)],
+        () => [
+          for (final row in _rows(_api.decode(response)))
+            MealSummary.fromJson(row),
+        ],
       );
       if (q.isEmpty) await _cache.saveCategory(category, items);
       return (items: items, fromCache: false);

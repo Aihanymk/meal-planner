@@ -18,10 +18,16 @@ import 'package:provider/provider.dart';
 import '../../fakes/fake_secure_store.dart';
 import '../../fakes/memory_key_value_store.dart';
 
-Future<AuthModel> pumpApp(WidgetTester tester, {required bool onboarded}) async {
+Future<AuthModel> pumpApp(
+  WidgetTester tester, {
+  required bool onboarded,
+}) async {
   final store = MemoryKeyValueStore();
   final settings = SettingsModel(store, onboarded: onboarded);
-  final auth = AuthModel(FakeAuthRepository(delay: Duration.zero), FakeSecureStore());
+  final auth = AuthModel(
+    FakeAuthRepository(delay: Duration.zero),
+    FakeSecureStore(),
+  );
   final meals = FakeMealsRepository();
   final plan = PlanModel(FakePlanRepository(), onUnauthorized: auth.expire);
   await tester.pumpWidget(
@@ -32,7 +38,9 @@ Future<AuthModel> pumpApp(WidgetTester tester, {required bool onboarded}) async 
         ChangeNotifierProvider.value(value: auth),
         ChangeNotifierProvider(create: (_) => MealsModel(meals)),
         ChangeNotifierProvider.value(value: plan),
-        ChangeNotifierProvider(create: (_) => ShoppingModel(plan, meals, store)),
+        ChangeNotifierProvider(
+          create: (_) => ShoppingModel(plan, meals, store),
+        ),
       ],
       child: const App(),
     ),
@@ -51,7 +59,9 @@ void main() {
     expect(find.byType(LoginScreen), findsOneWidget);
   });
 
-  testWidgets('the gate: sign in → home; a 401 → back to login', (tester) async {
+  testWidgets('the gate: sign in → home; a 401 → back to login', (
+    tester,
+  ) async {
     final auth = await pumpApp(tester, onboarded: true);
     expect(find.byType(LoginScreen), findsOneWidget);
 

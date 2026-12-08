@@ -16,23 +16,31 @@ class MealActions extends StatelessWidget {
 
   Future<void> _addToPlan(BuildContext context) async {
     final messenger = ScaffoldMessenger.of(context);
-    final saved = await Navigator.of(
-      context,
-    ).pushNamed<Object?>(Routes.planForm, arguments: PlanFormArgs.newFor(meal.summary));
+    final saved = await Navigator.of(context).pushNamed<Object?>(
+      Routes.planForm,
+      arguments: PlanFormArgs.newFor(meal.summary),
+    );
     if (saved == null) return;
-    messenger.showSnackBar(SnackBar(content: Text('${meal.name} is in your week')));
+    messenger.showSnackBar(
+      SnackBar(content: Text('${meal.name} is in your week')),
+    );
   }
 
   Future<void> _watch(BuildContext context, String link) async {
     final messenger = ScaffoldMessenger.of(context);
     var opened = false;
     try {
-      opened = await launchUrl(Uri.parse(link), mode: LaunchMode.externalApplication);
+      opened = await launchUrl(
+        Uri.parse(link),
+        mode: LaunchMode.externalApplication,
+      );
     } on PlatformException {
       opened = false;
     }
     if (!opened) {
-      messenger.showSnackBar(const SnackBar(content: Text('Could not open the video')));
+      messenger.showSnackBar(
+        const SnackBar(content: Text('Could not open the video')),
+      );
     }
   }
 

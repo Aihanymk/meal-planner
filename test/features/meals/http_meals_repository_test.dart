@@ -13,16 +13,18 @@ import '../../fakes/fake_secure_store.dart';
 import '../../fakes/memory_meals_cache.dart';
 import '../../fixtures/meal_json.dart';
 
-HttpMealsRepository repoWith(MockClientHandler handler, [MemoryMealsCache? cache]) =>
-    HttpMealsRepository(
-      ApiClient(
-        MockClient(handler),
-        host: 'www.themealdb.com',
-        store: FakeSecureStore(),
-        sendToken: false,
-      ),
-      cache ?? MemoryMealsCache(),
-    );
+HttpMealsRepository repoWith(
+  MockClientHandler handler, [
+  MemoryMealsCache? cache,
+]) => HttpMealsRepository(
+  ApiClient(
+    MockClient(handler),
+    host: 'www.themealdb.com',
+    store: FakeSecureStore(),
+    sendToken: false,
+  ),
+  cache ?? MemoryMealsCache(),
+);
 
 http.Response jsonResponse(String body, [int status = 200]) =>
     http.Response.bytes(utf8.encode(body), status);
@@ -79,7 +81,10 @@ void main() {
     test('offline with a saved category → the saved list, flagged', () async {
       final cache = MemoryMealsCache()
         ..byCategory['Chicken'] = [const MealSummary(id: '1', name: 'Plov')];
-      final repo = repoWith((_) async => throw const SocketException('down'), cache);
+      final repo = repoWith(
+        (_) async => throw const SocketException('down'),
+        cache,
+      );
 
       final result = await repo.browse(category: 'Chicken');
 
@@ -96,21 +101,24 @@ void main() {
       );
     });
 
-    test('a broken field → BadResponseException naming resource and field', () async {
-      final broken = plovJson()..['strMeal'] = 42;
-      final repo = repoWith((_) async => jsonResponse(mealsBody([broken])));
+    test(
+      'a broken field → BadResponseException naming resource and field',
+      () async {
+        final broken = plovJson()..['strMeal'] = 42;
+        final repo = repoWith((_) async => jsonResponse(mealsBody([broken])));
 
-      await expectLater(
-        repo.meal('52771'),
-        throwsA(
-          isA<BadResponseException>().having(
-            (e) => e.detail,
-            'detail',
-            allOf(contains('meals'), contains('strMeal')),
+        await expectLater(
+          repo.meal('52771'),
+          throwsA(
+            isA<BadResponseException>().having(
+              (e) => e.detail,
+              'detail',
+              allOf(contains('meals'), contains('strMeal')),
+            ),
           ),
-        ),
-      );
-    });
+        );
+      },
+    );
 
     test('lookup of an unknown id → NotFoundException', () async {
       final repo = repoWith((_) async => jsonResponse(mealsBody(null)));

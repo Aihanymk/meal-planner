@@ -7,7 +7,9 @@ String mealAsText(Meal meal) {
   if (meal.ingredients.isNotEmpty) {
     buffer.write('\n\nIngredients:');
     for (final i in meal.ingredients) {
-      buffer.write(i.measure.isEmpty ? '\n- ${i.name}' : '\n- ${i.measure} ${i.name}');
+      buffer.write(
+        i.measure.isEmpty ? '\n- ${i.name}' : '\n- ${i.measure} ${i.name}',
+      );
     }
   }
   if (meal.steps.isNotEmpty) {

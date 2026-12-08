@@ -54,7 +54,9 @@ class _AppState extends State<App> {
     final target = _target();
     if (target == _shown) return;
     _shown = target;
-    unawaited(_navigator.currentState?.pushNamedAndRemoveUntil(target, (_) => false));
+    unawaited(
+      _navigator.currentState?.pushNamedAndRemoveUntil(target, (_) => false),
+    );
   }
 
   late final Widget _home = switch (_shown) {
@@ -63,32 +65,33 @@ class _AppState extends State<App> {
     _ => const LoginScreen(),
   };
 
-  static Route<dynamic>? _route(RouteSettings settings) => switch (settings.name) {
-    Routes.onboarding => _page(settings, (_) => const OnboardingScreen()),
-    Routes.login => _page(settings, (_) => const LoginScreen()),
-    Routes.home => _page(settings, (_) => const HomeScreen()),
-    Routes.meal => _page(
-      settings,
-      (context) => ChangeNotifierProvider(
-        create: (_) {
-          final model = MealDetailModel(
-            context.read<MealsRepository>(),
-            settings.arguments as MealSummary,
-          );
-          unawaited(model.load());
-          return model;
-        },
-        child: const MealDetailScreen(),
-      ),
-    ),
-    Routes.planForm => _page(
-      settings,
-      (_) => PlanFormScreen(args: settings.arguments as PlanFormArgs),
-    ),
-    Routes.settings => _page(settings, (_) => const SettingsScreen()),
-    Routes.about => _page(settings, (_) => const AboutScreen()),
-    _ => null,
-  };
+  static Route<dynamic>? _route(RouteSettings settings) =>
+      switch (settings.name) {
+        Routes.onboarding => _page(settings, (_) => const OnboardingScreen()),
+        Routes.login => _page(settings, (_) => const LoginScreen()),
+        Routes.home => _page(settings, (_) => const HomeScreen()),
+        Routes.meal => _page(
+          settings,
+          (context) => ChangeNotifierProvider(
+            create: (_) {
+              final model = MealDetailModel(
+                context.read<MealsRepository>(),
+                settings.arguments as MealSummary,
+              );
+              unawaited(model.load());
+              return model;
+            },
+            child: const MealDetailScreen(),
+          ),
+        ),
+        Routes.planForm => _page(
+          settings,
+          (_) => PlanFormScreen(args: settings.arguments as PlanFormArgs),
+        ),
+        Routes.settings => _page(settings, (_) => const SettingsScreen()),
+        Routes.about => _page(settings, (_) => const AboutScreen()),
+        _ => null,
+      };
 
   static MaterialPageRoute<Object?> _page(
     RouteSettings settings,

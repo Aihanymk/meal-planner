@@ -26,7 +26,9 @@ void main() {
     test('an unknown slot names the field', () {
       expect(
         () => PlanEntry.fromJson(planJson()..['slot'] = 'brunch'),
-        throwsA(isA<JsonFieldException>().having((e) => e.field, 'field', 'slot')),
+        throwsA(
+          isA<JsonFieldException>().having((e) => e.field, 'field', 'slot'),
+        ),
       );
     });
 

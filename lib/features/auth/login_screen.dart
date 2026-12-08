@@ -60,7 +60,10 @@ class _LoginScreenState extends State<LoginScreen> {
           padding: const EdgeInsets.all(24),
           children: [
             if (expired) ...[
-              Text('Your session has ended. Please sign in again.', style: errorStyle),
+              Text(
+                'Your session has ended. Please sign in again.',
+                style: errorStyle,
+              ),
               const SizedBox(height: 12),
             ],
             TextFormField(
@@ -68,7 +71,8 @@ class _LoginScreenState extends State<LoginScreen> {
               decoration: const InputDecoration(labelText: 'Username'),
               textInputAction: TextInputAction.next,
               onTapOutside: (_) => FocusScope.of(context).unfocus(),
-              validator: (v) => (v ?? '').trim().isEmpty ? 'Enter a username' : null,
+              validator: (v) =>
+                  (v ?? '').trim().isEmpty ? 'Enter a username' : null,
             ),
             const SizedBox(height: 12),
             TextFormField(
@@ -83,7 +87,8 @@ class _LoginScreenState extends State<LoginScreen> {
               textInputAction: TextInputAction.done,
               onTapOutside: (_) => FocusScope.of(context).unfocus(),
               onFieldSubmitted: (_) => _submit(),
-              validator: (v) => (v ?? '').length < 4 ? 'At least 4 characters' : null,
+              validator: (v) =>
+                  (v ?? '').length < 4 ? 'At least 4 characters' : null,
             ),
             if (error != null) ...[
               const SizedBox(height: 12),

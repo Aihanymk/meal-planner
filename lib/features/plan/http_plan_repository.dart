@@ -37,7 +37,9 @@ class HttpPlanRepository implements PlanRepository {
   @override
   Future<PlanEntry> update(PlanEntry entry) async {
     final id = entry.id;
-    if (id == null) throw const BadResponseException('plans: update without an id');
+    if (id == null) {
+      throw const BadResponseException('plans: update without an id');
+    }
     final response = await _api.put('$_path/$id', entry.toJson());
     _expect(response.statusCode, {200}, 'update');
     return _parse(

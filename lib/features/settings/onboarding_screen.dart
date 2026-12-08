@@ -7,9 +7,21 @@ class OnboardingScreen extends StatelessWidget {
   const OnboardingScreen({super.key});
 
   static const _points = [
-    (Icons.search, 'Find a recipe', 'Search hundreds of recipes or browse by category.'),
-    (Icons.event_available, 'Plan your week', 'Put a recipe on a day: breakfast, lunch or dinner.'),
-    (Icons.shopping_basket_outlined, 'Shop once', 'Get one list with everything the week needs.'),
+    (
+      Icons.search,
+      'Find a recipe',
+      'Search hundreds of recipes or browse by category.',
+    ),
+    (
+      Icons.event_available,
+      'Plan your week',
+      'Put a recipe on a day: breakfast, lunch or dinner.',
+    ),
+    (
+      Icons.shopping_basket_outlined,
+      'Shop once',
+      'Get one list with everything the week needs.',
+    ),
   ];
 
   @override

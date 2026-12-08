@@ -56,7 +56,10 @@ class _HomeScreenState extends State<HomeScreen> {
             label: 'Recipes',
           ),
           NavigationDestination(
-            icon: CountBadgeIcon(count: toCook, icon: Icons.event_note_outlined),
+            icon: CountBadgeIcon(
+              count: toCook,
+              icon: Icons.event_note_outlined,
+            ),
             selectedIcon: CountBadgeIcon(count: toCook, icon: Icons.event_note),
             label: 'My week',
           ),

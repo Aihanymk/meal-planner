@@ -18,9 +18,15 @@ void main() {
     });
 
     test('a wrong password throws and stays signed out', () async {
-      final auth = AuthModel(FakeAuthRepository(delay: Duration.zero), FakeSecureStore());
+      final auth = AuthModel(
+        FakeAuthRepository(delay: Duration.zero),
+        FakeSecureStore(),
+      );
 
-      await expectLater(auth.login('a', 'wrong'), throwsA(isA<UnauthorizedException>()));
+      await expectLater(
+        auth.login('a', 'wrong'),
+        throwsA(isA<UnauthorizedException>()),
+      );
       expect(auth.signedIn, isFalse);
     });
 

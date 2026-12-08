@@ -13,18 +13,21 @@ void main() {
       expect(settings.onboarded, isFalse);
     });
 
-    test('values survive a restart (a new model from the same store)', () async {
-      final store = MemoryKeyValueStore();
-      final first = await SettingsModel.load(store);
+    test(
+      'values survive a restart (a new model from the same store)',
+      () async {
+        final store = MemoryKeyValueStore();
+        final first = await SettingsModel.load(store);
 
-      await first.setDark(true);
-      await first.setDefaultCategory('Dessert');
-      await first.finishOnboarding();
-      final second = await SettingsModel.load(store);
+        await first.setDark(true);
+        await first.setDefaultCategory('Dessert');
+        await first.finishOnboarding();
+        final second = await SettingsModel.load(store);
 
-      expect(second.dark, isTrue);
-      expect(second.defaultCategory, 'Dessert');
-      expect(second.onboarded, isTrue);
-    });
+        expect(second.dark, isTrue);
+        expect(second.defaultCategory, 'Dessert');
+        expect(second.onboarded, isTrue);
+      },
+    );
   });
 }

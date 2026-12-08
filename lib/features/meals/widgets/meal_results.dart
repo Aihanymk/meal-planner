@@ -26,19 +26,15 @@ class MealResults extends StatelessWidget {
               childAspectRatio: 0.85,
             ),
             itemCount: meals.length,
-            itemBuilder: (context, i) => MealCard(
-              meal: meals[i],
-              onTap: () => _open(context, meals[i]),
-            ),
+            itemBuilder: (context, i) =>
+                MealCard(meal: meals[i], onTap: () => _open(context, meals[i])),
           );
         }
         return ListView.builder(
           physics: const AlwaysScrollableScrollPhysics(),
           itemCount: meals.length,
-          itemBuilder: (context, i) => MealTile(
-            meal: meals[i],
-            onTap: () => _open(context, meals[i]),
-          ),
+          itemBuilder: (context, i) =>
+              MealTile(meal: meals[i], onTap: () => _open(context, meals[i])),
         );
       },
     );

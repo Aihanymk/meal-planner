@@ -20,9 +20,8 @@ class ApiClient {
     this.timeout = const Duration(seconds: 10),
   });
 
-  static http.Client defaultHttpClient() => IOClient(
-    HttpClient()..connectionTimeout = const Duration(seconds: 10),
-  );
+  static http.Client defaultHttpClient() =>
+      IOClient(HttpClient()..connectionTimeout = const Duration(seconds: 10));
 
   final http.Client _client;
   final SecureStore _store;

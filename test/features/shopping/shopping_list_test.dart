@@ -4,15 +4,16 @@ import 'package:meal_planner/features/plan/meal_slot.dart';
 import 'package:meal_planner/features/plan/plan_entry.dart';
 import 'package:meal_planner/features/shopping/shopping_list.dart';
 
-PlanEntry planned(String mealId, {int servings = 1, bool cooked = false}) => PlanEntry(
-  id: mealId,
-  mealId: mealId,
-  mealName: 'meal $mealId',
-  date: DateTime(2026, 12, 16),
-  slot: MealSlot.dinner,
-  servings: servings,
-  cooked: cooked,
-);
+PlanEntry planned(String mealId, {int servings = 1, bool cooked = false}) =>
+    PlanEntry(
+      id: mealId,
+      mealId: mealId,
+      mealName: 'meal $mealId',
+      date: DateTime(2026, 12, 16),
+      slot: MealSlot.dinner,
+      servings: servings,
+      cooked: cooked,
+    );
 
 const plov = Meal(
   id: 'p',
@@ -48,7 +49,10 @@ void main() {
   });
 
   test('a planned recipe that is missing is counted, not a crash', () {
-    final result = buildShoppingList([planned('p'), planned('gone')], {'p': plov});
+    final result = buildShoppingList(
+      [planned('p'), planned('gone')],
+      {'p': plov},
+    );
 
     expect(result.missing, 1);
     expect(result.items, hasLength(2));

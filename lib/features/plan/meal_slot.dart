@@ -11,6 +11,7 @@ enum MealSlot {
 
   static MealSlot fromName(String name) => values.firstWhere(
     (s) => s.name == name,
-    orElse: () => throw JsonFieldException('slot', 'breakfast|lunch|dinner', name),
+    orElse: () =>
+        throw JsonFieldException('slot', 'breakfast|lunch|dinner', name),
   );
 }

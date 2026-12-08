@@ -29,20 +29,23 @@ class ManualMealsRepository implements MealsRepository {
 
 void main() {
   group('MealsModel', () {
-    test('a slow answer to an older query never overwrites a newer one', () async {
-      final repo = ManualMealsRepository();
-      final model = MealsModel(repo);
+    test(
+      'a slow answer to an older query never overwrites a newer one',
+      () async {
+        final repo = ManualMealsRepository();
+        final model = MealsModel(repo);
 
-      final slow = model.search('chi');
-      final fast = model.search('chick');
-      repo.answer('chick', ['Chicken plov']);
-      await fast;
-      repo.answer('chi', ['Chilli', 'Chicken plov']);
-      await slow;
+        final slow = model.search('chi');
+        final fast = model.search('chick');
+        repo.answer('chick', ['Chicken plov']);
+        await fast;
+        repo.answer('chi', ['Chilli', 'Chicken plov']);
+        await slow;
 
-      expect(model.items.map((m) => m.name), ['Chicken plov']);
-      expect(model.loading, isFalse);
-    });
+        expect(model.items.map((m) => m.name), ['Chicken plov']);
+        expect(model.loading, isFalse);
+      },
+    );
 
     test('no connection → error, loading off', () async {
       final model = MealsModel(FakeMealsRepository(fail: true));

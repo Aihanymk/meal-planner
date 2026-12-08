@@ -16,10 +16,16 @@ Widget screenWith(PlanModel model, {VoidCallback? onFindRecipe}) => MaterialApp(
 );
 
 void main() {
-  testWidgets('my week: 503 shows the status and a working Retry', (tester) async {
+  testWidgets('my week: 503 shows the status and a working Retry', (
+    tester,
+  ) async {
     const delay = Duration(milliseconds: 100);
     final model = PlanModel(
-      FakePlanRepository(fail: true, failWith: const ServerException(503), delay: delay),
+      FakePlanRepository(
+        fail: true,
+        failWith: const ServerException(503),
+        delay: delay,
+      ),
     );
 
     unawaited(model.load());

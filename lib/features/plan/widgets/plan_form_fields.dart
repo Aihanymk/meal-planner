@@ -29,7 +29,8 @@ class PlanFormFields extends StatelessWidget {
   final ValueChanged<MealSlot> onSlot;
   final ValueChanged<bool> onCooked;
 
-  static void _unfocus(BuildContext context) => FocusScope.of(context).unfocus();
+  static void _unfocus(BuildContext context) =>
+      FocusScope.of(context).unfocus();
 
   @override
   Widget build(BuildContext context) {

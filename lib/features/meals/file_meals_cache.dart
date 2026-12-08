@@ -41,7 +41,10 @@ class FileMealsCache implements MealsCache {
   Future<List<String>?> loadCategories() async {
     final list = (await _read())['categories'];
     if (list is! List) return null;
-    return [for (final e in list) if (e is String) e];
+    return [
+      for (final e in list)
+        if (e is String) e,
+    ];
   }
 
   @override
