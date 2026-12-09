@@ -1,0 +1,4 @@
+Signer #1 certificate DN: CN=Aihanym Kinayatova, OU=kbtu, O=KBTU, L=Almaty, ST=Almaty, C=KZ
+Signer #1 certificate SHA-256 digest: f248d5d8d7a680e57e2c5f32f35cd86740fb4ac2e093ccf6a4c16812c6eb5137
+Signer #1 certificate SHA-1 digest: bbd9fe44edd8dfa29c9134d93696b123c173c619
+Signer #1 certificate MD5 digest: 9bd070eb13dc54ec208b20aab136ba75

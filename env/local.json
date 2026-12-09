@@ -1,5 +1,5 @@
 {
   "ENV": "local",
-  "PLANS_HOST": "YOUR_PROJECT_ID.mockapi.io",
+  "PLANS_HOST": "6b182674130972d84bdd0e87.mockapi.io",
   "PLANS_PATH": "/api/v1"
 }
