@@ -24,5 +24,9 @@
 
 ```
 $ git shortlog -sn
-<paste before the defence>
+    11  Aihanym Kinayatova
+     3  Aihanymk
+```
+
+"Aihanymk" are the merge commits of PRs #1–#3, made in the GitHub web interface, which signs them with the GitHub account name. All of the work is mine.
 ```
