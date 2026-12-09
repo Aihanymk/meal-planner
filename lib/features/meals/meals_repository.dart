@@ -1,6 +1,10 @@
 import 'meal.dart';
 
-typedef MealsResult = ({List<MealSummary> items, bool fromCache});
+typedef MealsResult = ({
+  List<MealSummary> items,
+  bool fromCache,
+  DateTime? savedAt,
+});
 
 abstract interface class MealsRepository {
   Future<List<String>> categories();

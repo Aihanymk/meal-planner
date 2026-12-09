@@ -24,6 +24,7 @@ class ManualMealsRepository implements MealsRepository {
   void answer(String query, List<String> names) => pending[query]!.complete((
     items: [for (final n in names) MealSummary(id: n, name: n)],
     fromCache: false,
+    savedAt: null,
   ));
 }
 

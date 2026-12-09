@@ -1,13 +1,20 @@
 import 'package:flutter/material.dart';
 
-class StaleBanner extends StatelessWidget {
-  const StaleBanner({super.key, required this.onRetry});
+import '../time_ago.dart';
 
+class StaleBanner extends StatelessWidget {
+  const StaleBanner({super.key, this.savedAt, required this.onRetry});
+
+  final DateTime? savedAt;
   final VoidCallback onRetry;
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final at = savedAt;
+    final text = at == null
+        ? 'Saved data · no connection'
+        : 'Saved ${timeAgo(at, DateTime.now())} · no connection';
     return Material(
       color: scheme.secondaryContainer,
       child: Padding(
@@ -18,7 +25,7 @@ class StaleBanner extends StatelessWidget {
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                'Saved data · no connection',
+                text,
                 style: TextStyle(color: scheme.onSecondaryContainer),
               ),
             ),
