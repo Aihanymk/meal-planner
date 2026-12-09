@@ -9,5 +9,7 @@ abstract interface class MealsCache {
 
   Future<List<MealSummary>?> loadCategory(String category);
 
+  Future<DateTime?> savedAt(String category);
+
   Future<List<MealSummary>> loadAll();
 }

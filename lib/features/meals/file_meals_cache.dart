@@ -55,6 +55,11 @@ class FileMealsCache implements MealsCache {
         : <String, dynamic>{};
     byCategory[category] = [for (final m in meals) m.toJson()];
     data['byCategory'] = byCategory;
+    final savedAt = data['savedAt'] is Map<String, dynamic>
+        ? data['savedAt'] as Map<String, dynamic>
+        : <String, dynamic>{};
+    savedAt[category] = DateTime.now().toIso8601String();
+    data['savedAt'] = savedAt;
     await _write(data);
   }
 
@@ -65,6 +70,14 @@ class FileMealsCache implements MealsCache {
     final list = byCategory[category];
     if (list is! List) return null;
     return _parse(list);
+  }
+
+  @override
+  Future<DateTime?> savedAt(String category) async {
+    final savedAt = (await _read())['savedAt'];
+    if (savedAt is! Map<String, dynamic>) return null;
+    final value = savedAt[category];
+    return value is String ? DateTime.tryParse(value) : null;
   }
 
   @override

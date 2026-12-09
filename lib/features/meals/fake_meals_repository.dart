@@ -138,6 +138,7 @@ class FakeMealsRepository implements MealsRepository {
             meal.summary,
       ],
       fromCache: false,
+      savedAt: null,
     );
   }
 

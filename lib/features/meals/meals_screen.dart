@@ -58,7 +58,7 @@ class MealsScreen extends StatelessWidget {
             selected: m.searching ? null : m.category,
             onSelected: m.setCategory,
           ),
-          if (m.fromCache) StaleBanner(onRetry: m.load),
+          if (m.fromCache) StaleBanner(savedAt: m.savedAt, onRetry: m.load),
           if (m.loading && m.items.isNotEmpty) const LinearProgressIndicator(),
           Expanded(child: content),
         ],

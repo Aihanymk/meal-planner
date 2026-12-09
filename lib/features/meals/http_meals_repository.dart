@@ -56,12 +56,16 @@ class HttpMealsRepository implements MealsRepository {
         ],
       );
       if (q.isEmpty) await _cache.saveCategory(category, items);
-      return (items: items, fromCache: false);
+      return (items: items, fromCache: false, savedAt: null);
     } on NoConnectionException {
       if (q.isEmpty) {
         final saved = await _cache.loadCategory(category);
         if (saved == null) rethrow;
-        return (items: saved, fromCache: true);
+        return (
+          items: saved,
+          fromCache: true,
+          savedAt: await _cache.savedAt(category),
+        );
       }
       final all = await _cache.loadAll();
       if (all.isEmpty) rethrow;
@@ -72,6 +76,7 @@ class HttpMealsRepository implements MealsRepository {
             if (m.name.toLowerCase().contains(lower)) m,
         ],
         fromCache: true,
+        savedAt: null,
       );
     }
   }

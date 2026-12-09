@@ -80,7 +80,8 @@ void main() {
 
     test('offline with a saved category → the saved list, flagged', () async {
       final cache = MemoryMealsCache()
-        ..byCategory['Chicken'] = [const MealSummary(id: '1', name: 'Plov')];
+        ..byCategory['Chicken'] = [const MealSummary(id: '1', name: 'Plov')]
+        ..saved['Chicken'] = DateTime(2026, 12, 9, 10);
       final repo = repoWith(
         (_) async => throw const SocketException('down'),
         cache,
@@ -89,6 +90,7 @@ void main() {
       final result = await repo.browse(category: 'Chicken');
 
       expect(result.fromCache, isTrue);
+      expect(result.savedAt, DateTime(2026, 12, 9, 10));
       expect(result.items.single.name, 'Plov');
     });
 
