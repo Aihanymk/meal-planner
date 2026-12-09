@@ -9,6 +9,7 @@ import 'plan_entry.dart';
 import 'plan_form_args.dart';
 import 'plan_model.dart';
 import 'plan_validators.dart';
+import 'widgets/dish_photo_field.dart';
 import 'widgets/plan_form_fields.dart';
 
 class PlanFormScreen extends StatefulWidget {
@@ -131,6 +132,10 @@ class _PlanFormScreenState extends State<PlanFormScreen> {
                   onSlot: (s) => _change(() => _slot = s),
                   onCooked: (c) => _change(() => _cooked = c),
                 ),
+                if (_original?.id case final id?) ...[
+                  const SizedBox(height: 16),
+                  DishPhotoField(planId: id),
+                ],
                 const SizedBox(height: 24),
                 BusyButton(label: 'Save', busy: _saving, onPressed: _save),
               ],

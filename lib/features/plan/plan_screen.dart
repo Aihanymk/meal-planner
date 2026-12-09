@@ -8,6 +8,7 @@ import '../../core/widgets/empty_view.dart';
 import '../../core/widgets/error_view.dart';
 import '../../core/widgets/loading_view.dart';
 import 'day_format.dart';
+import 'dish_photo_model.dart';
 import 'plan_entry.dart';
 import 'plan_form_args.dart';
 import 'plan_model.dart';
@@ -54,6 +55,7 @@ class PlanScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final m = context.watch<PlanModel>();
+    final photos = context.watch<DishPhotoModel>();
     final today = DateTime.now();
 
     final Widget content;
@@ -87,6 +89,7 @@ class PlanScreen extends StatelessWidget {
                   key: ValueKey(entry.id),
                   entry: entry,
                   busy: m.isBusy(entry.id ?? ''),
+                  photoPath: photos.pathFor(entry.id),
                   onCooked: () => _cooked(context, entry),
                   onAction: (action) => switch (action) {
                     PlanAction.edit => _edit(context, entry),

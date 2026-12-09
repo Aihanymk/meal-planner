@@ -8,6 +8,7 @@ import 'package:meal_planner/features/home/home_screen.dart';
 import 'package:meal_planner/features/meals/fake_meals_repository.dart';
 import 'package:meal_planner/features/meals/meals_model.dart';
 import 'package:meal_planner/features/meals/meals_repository.dart';
+import 'package:meal_planner/features/plan/dish_photo_model.dart';
 import 'package:meal_planner/features/plan/fake_plan_repository.dart';
 import 'package:meal_planner/features/plan/plan_model.dart';
 import 'package:meal_planner/features/settings/onboarding_screen.dart';
@@ -16,6 +17,7 @@ import 'package:meal_planner/features/shopping/shopping_model.dart';
 import 'package:provider/provider.dart';
 
 import '../../fakes/fake_secure_store.dart';
+import '../../fakes/memory_dish_photos.dart';
 import '../../fakes/memory_key_value_store.dart';
 
 Future<AuthModel> pumpApp(
@@ -38,6 +40,9 @@ Future<AuthModel> pumpApp(
         ChangeNotifierProvider.value(value: auth),
         ChangeNotifierProvider(create: (_) => MealsModel(meals)),
         ChangeNotifierProvider.value(value: plan),
+        ChangeNotifierProvider(
+          create: (_) => DishPhotoModel(plan, MemoryDishPhotos()),
+        ),
         ChangeNotifierProvider(
           create: (_) => ShoppingModel(plan, meals, store),
         ),
