@@ -15,6 +15,8 @@ import 'features/meals/file_meals_cache.dart';
 import 'features/meals/http_meals_repository.dart';
 import 'features/meals/meals_model.dart';
 import 'features/meals/meals_repository.dart';
+import 'features/plan/dish_photo_model.dart';
+import 'features/plan/dish_photos.dart';
 import 'features/plan/fake_plan_repository.dart';
 import 'features/plan/http_plan_repository.dart';
 import 'features/plan/plan_model.dart';
@@ -66,6 +68,9 @@ Future<void> main() async {
           create: (_) => MealsModel(meals, category: settings.defaultCategory),
         ),
         ChangeNotifierProvider.value(value: plan),
+        ChangeNotifierProvider(
+          create: (_) => DishPhotoModel(plan, FileDishPhotos(store)),
+        ),
         ChangeNotifierProvider(
           create: (_) => ShoppingModel(plan, meals, store),
         ),

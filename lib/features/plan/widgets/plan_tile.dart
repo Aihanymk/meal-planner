@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 
 import '../../meals/widgets/meal_image.dart';
@@ -12,12 +14,27 @@ class PlanTile extends StatelessWidget {
     required this.busy,
     required this.onCooked,
     required this.onAction,
+    this.photoPath,
   });
 
   final PlanEntry entry;
   final bool busy;
   final VoidCallback onCooked;
   final ValueChanged<PlanAction> onAction;
+  final String? photoPath;
+
+  Widget _leading() {
+    final photo = photoPath;
+    final thumb = MealImage(url: entry.mealThumb, size: 48);
+    if (photo == null) return thumb;
+    return Image.file(
+      File(photo),
+      width: 48,
+      height: 48,
+      fit: BoxFit.cover,
+      errorBuilder: (_, _, _) => thumb,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +44,7 @@ class PlanTile extends StatelessWidget {
     return ListTile(
       leading: ClipRRect(
         borderRadius: BorderRadius.circular(8),
-        child: MealImage(url: entry.mealThumb, size: 48),
+        child: _leading(),
       ),
       title: Text(
         entry.mealName,

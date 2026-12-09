@@ -3,14 +3,22 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:meal_planner/core/api/api_exception.dart';
+import 'package:meal_planner/features/plan/dish_photo_model.dart';
 import 'package:meal_planner/features/plan/fake_plan_repository.dart';
 import 'package:meal_planner/features/plan/plan_model.dart';
 import 'package:meal_planner/features/plan/plan_screen.dart';
 import 'package:provider/provider.dart';
 
+import '../../fakes/memory_dish_photos.dart';
+
 Widget screenWith(PlanModel model, {VoidCallback? onFindRecipe}) => MaterialApp(
-  home: ChangeNotifierProvider.value(
-    value: model,
+  home: MultiProvider(
+    providers: [
+      ChangeNotifierProvider.value(value: model),
+      ChangeNotifierProvider(
+        create: (_) => DishPhotoModel(model, MemoryDishPhotos()),
+      ),
+    ],
     child: PlanScreen(onFindRecipe: onFindRecipe ?? () {}),
   ),
 );
